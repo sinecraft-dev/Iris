@@ -33,7 +33,7 @@ public class DebugLoadFailedGridScreen extends Screen {
 		int numWidgets = 0;
 		widget.addChild(new DebugTextWidget(0, 0, this.width - 80, font.lineHeight * 15, font, exception), ++numWidgets, 0, 1, 2, layoutSettings);
 		widget.addChild(Button.builder(Component.translatable("menu.returnToGame"), arg2 -> this.minecraft.setScreen(parent)).width(100).build(), ++numWidgets, 0, 1, 2, layoutSettings2);
-		widget.addChild(Button.builder(Component.literal("Reload pack"), arg2 -> {
+		widget.addChild(Button.builder(Component.translatable("iris.debug.reloadPack"), arg2 -> {
 			Minecraft.getInstance().setScreen(parent);
 			try {
 				Iris.reload();
@@ -42,7 +42,7 @@ public class DebugLoadFailedGridScreen extends Screen {
 			}
 		}).width(100).build(), numWidgets, 0, 1, 2, layoutSettings3);
 
-		widget.addChild(Button.builder(Component.literal("Copy error"), arg2 -> this.minecraft.keyboardHandler.setClipboard(ExceptionUtils.getStackTrace(exception))).width(100).build(), numWidgets, 0, 1, 2, layoutSettings4);
+		widget.addChild(Button.builder(Component.translatable("iris.debug.copyError"), arg2 -> this.minecraft.keyboardHandler.setClipboard(ExceptionUtils.getStackTrace(exception))).width(100).build(), numWidgets, 0, 1, 2, layoutSettings4);
 		widget.arrangeElements();
 
 		FrameLayout.centerInRectangle(widget, 0, 0, this.width, this.height);
