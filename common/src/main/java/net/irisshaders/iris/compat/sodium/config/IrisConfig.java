@@ -64,7 +64,7 @@ public class IrisConfig implements ConfigEntryPoint {
                                         if (i == TextureFilteringMethod.RGSS) {
                                             return Component.translatable(
                                                             "options.textureFiltering." + i.name().toLowerCase(Locale.ROOT) + ".tooltip")
-                                                    .append(Component.literal(" (RGSS is not usable with shaders on.)"));
+                                                    .append(Component.translatable("options.iris.textureFiltering.rgssIncompatible"));
                                         }
 
                                         return Component.translatable(
@@ -87,8 +87,7 @@ public class IrisConfig implements ConfigEntryPoint {
                                             Identifier.parse("sodium:quality.graphics"))
                                     .setTooltip(i -> {
                                         if (Iris.getCurrentPack().isPresent()) {
-                                            return Component.literal(
-                                                    "This option is not relevant when a shader pack is active.");
+                                            return Component.translatable("options.iris.shaderPackActive.tooltip");
                                         }
 
                                         return Component.translatable(
@@ -126,13 +125,13 @@ public class IrisConfig implements ConfigEntryPoint {
 
     private PageBuilder createSettingsPage(ConfigBuilder builder) {
         return builder.createOptionPage()
-                .setName(Component.literal("Settings"))
+                .setName(Component.translatable("options.iris.settings"))
                 .addOptionGroup(
                         builder.createOptionGroup()
                                 .addOption(
                                         builder.createExternalButtonOption(
                                                         Identifier.fromNamespaceAndPath("iris", "settings"))
-                                                .setTooltip(Component.literal("Packs"))
+                                                .setTooltip(Component.translatable("options.iris.packs"))
                                                 .setName(Component.translatable("options.iris.shaderPackList"))
                                                 .setScreenConsumer(i ->
                                                         Minecraft.getInstance().gui.setScreen(new ShaderPackScreen(i)))
@@ -182,7 +181,7 @@ public class IrisConfig implements ConfigEntryPoint {
                 .setValueFormatter(
                         ControlValueFormatterImpls.quantityOrDisabled(
                                 i -> Component.translatable("options.chunks", i),
-                                Component.literal("None")
+                                Component.translatable("options.iris.none")
                         )
                 )
                 .setEnabledProvider(

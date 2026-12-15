@@ -119,14 +119,14 @@ public class ShaderPackScreen extends Screen implements HudHideable {
 		String irisName = Iris.MODNAME + " " + Iris.getVersion();
 
 		if (IrisPlatformHelpers.getInstance().isDevelopmentEnvironment()) {
-			this.developmentComponent = Component.literal("Development Environment").withStyle(ChatFormatting.GOLD);
+			this.developmentComponent = Component.translatable("iris.screen.developmentEnvironment").withStyle(ChatFormatting.GOLD);
 		}
 
 		this.irisTextComponent = Component.literal(irisName).withStyle(ChatFormatting.GRAY);
 
 		if (Iris.getUpdateChecker().getUpdateMessage().isPresent()) {
-			this.updateComponent = Component.literal("New update available!").withStyle(ChatFormatting.GREEN).withStyle(ChatFormatting.UNDERLINE);
-			irisTextComponent.append(Component.literal(" (outdated)").withStyle(ChatFormatting.RED));
+			this.updateComponent = Component.translatable("iris.screen.updateAvailable").withStyle(ChatFormatting.GREEN).withStyle(ChatFormatting.UNDERLINE);
+			irisTextComponent.append(Component.translatable("iris.screen.outdated").withStyle(ChatFormatting.RED));
 		}
 
 		refreshForChangedPack();
@@ -149,10 +149,10 @@ public class ShaderPackScreen extends Screen implements HudHideable {
 			Minecraft.getInstance().gui.setScreen(new ConfirmScreen((option) -> {
 				Iris.setDebug(option);
 				Minecraft.getInstance().gui.setScreen(this);
-			}, Component.literal("Shader debug mode toggle"),
-				Component.literal("Debug mode helps investigate problems and shows shader errors. Would you like to enable it?"),
-				Component.literal("Yes"),
-				Component.literal("No")));
+			}, Component.translatable("iris.debug.toggle.title"),
+				Component.translatable("iris.debug.toggle.message"),
+				Component.translatable("gui.yes"),
+				Component.translatable("gui.no")));
 		}
 
 		if (Minecraft.getInstance().hasControlDown() && InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), GLFW.GLFW_KEY_G)) {
@@ -163,10 +163,10 @@ public class ShaderPackScreen extends Screen implements HudHideable {
 					throw new RuntimeException(e);
 				}
 				Minecraft.getInstance().gui.setScreen(this);
-			}, Component.literal("Unknown shader toggle"),
-				Component.literal("This allows unknown shaders to load in."),
-				Component.literal("Enable"),
-				Component.literal("Disable")));
+			}, Component.translatable("iris.config.unknownShader.title"),
+				Component.translatable("iris.config.unknownShader.message"),
+				Component.translatable("iris.config.unknownShader.enable"),
+				Component.translatable("iris.config.unknownShader.disable")));
 		}
 
 		if (!this.guiHidden) {
@@ -228,7 +228,7 @@ public class ShaderPackScreen extends Screen implements HudHideable {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean bl2) {
-		int widthValue = this.font.width("New update available!");
+		int widthValue = this.updateComponent != null ? this.font.width(this.updateComponent) : 0;
 		double x = event.x();
 		double y = event.y();
 		if (this.updateComponent != null && x < widthValue && y > (this.height - 10) && y < this.height) {
