@@ -179,7 +179,7 @@ public abstract class MixinLevelRenderer {
 		if (!warned) {
 			warned = true;
 			Iris.getUpdateChecker().getBetaInfo().ifPresent(info ->
-				Minecraft.getInstance().gui.getChat().addClientSystemMessage(Component.literal("A new beta is out for Iris " + info.betaTag + ". Please redownload it.").withStyle(ChatFormatting.BOLD, ChatFormatting.RED)));
+				Minecraft.getInstance().gui.getChat().addClientSystemMessage(Component.translatable("iris.update.betaAvailable", info.betaTag).withStyle(ChatFormatting.BOLD, ChatFormatting.RED)));
 		}
 
 		IrisRenderSystem.restoreCullingState();
