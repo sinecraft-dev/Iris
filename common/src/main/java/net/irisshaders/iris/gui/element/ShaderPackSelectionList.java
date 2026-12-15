@@ -51,7 +51,7 @@ public class ShaderPackSelectionList extends IrisObjectSelectionList<ShaderPackS
 
 		this.screen = screen;
 		this.topButtonRow = new TopButtonRowEntry(this, Iris.getIrisConfig().areShadersEnabled());
-		this.downloadButton = new PinnedEntry(Component.literal("Download Shaders"), () -> this.minecraft.setScreen(new ConfirmLinkScreen(bl -> {
+		this.downloadButton = new PinnedEntry(Component.translatable("options.iris.downloadShaders"), () -> this.minecraft.setScreen(new ConfirmLinkScreen(bl -> {
 			if (bl) {
 				Util.getPlatform().openUri("https://modrinth.com/shaders");
 			}
@@ -170,15 +170,13 @@ public class ShaderPackSelectionList extends IrisObjectSelectionList<ShaderPackS
 			// - https://github.com/IrisShaders/Iris/issues/785
 			this.addLabelEntries(
 				Component.empty(),
-				Component.literal("There was an error reading your shaderpacks directory")
+				Component.translatable("options.iris.shaderPackSelection.readError.title")
 					.withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
 				Component.empty(),
-				Component.literal("Check your logs for more information."),
-				Component.literal("Please file an issue report including a log file."),
-				Component.literal("If you are able to identify the file causing this, " +
-					"please include it in your report as well."),
-				Component.literal("Note that this might be an issue with folder " +
-					"permissions; ensure those are correct first.")
+				Component.translatable("options.iris.shaderPackSelection.readError.logs"),
+				Component.translatable("options.iris.shaderPackSelection.readError.issue"),
+				Component.translatable("options.iris.shaderPackSelection.readError.file"),
+				Component.translatable("options.iris.shaderPackSelection.readError.permissions")
 			);
 
 			return;
