@@ -380,9 +380,9 @@ public class ShaderPackOptionList extends IrisContainerObjectSelectionList<Shade
 			final ShaderPackScreen originalScreen = this.screen; // Also used to prevent invalid state
 
 			FileDialogUtil.fileSelectDialog(
-					FileDialogUtil.DialogType.OPEN, "Import Shader Settings from File",
+					FileDialogUtil.DialogType.OPEN, Component.translatable("options.iris.importSettings.dialogTitle").getString(),
 					Iris.getShaderpacksDirectory().resolve(Iris.getCurrentPackName() + ".txt"),
-					"Shader Pack Settings (.txt)", "*.txt")
+					Component.translatable("options.iris.shaderPackSettings.fileFilter").getString(), "*.txt")
 				.whenComplete((path, err) -> {
 					if (err != null) {
 						Iris.logger.error("Error selecting shader settings from file", err);
@@ -416,9 +416,9 @@ public class ShaderPackOptionList extends IrisContainerObjectSelectionList<Shade
 			}
 
 			FileDialogUtil.fileSelectDialog(
-					FileDialogUtil.DialogType.SAVE, "Export Shader Settings to File",
+					FileDialogUtil.DialogType.SAVE, Component.translatable("options.iris.exportSettings.dialogTitle").getString(),
 					Iris.getShaderpacksDirectory().resolve(Iris.getCurrentPackName() + ".txt"),
-					"Shader Pack Settings (.txt)", "*.txt")
+					Component.translatable("options.iris.shaderPackSettings.fileFilter").getString(), "*.txt")
 				.whenComplete((path, err) -> {
 					if (err != null) {
 						Iris.logger.error("Error selecting file to export shader settings", err);

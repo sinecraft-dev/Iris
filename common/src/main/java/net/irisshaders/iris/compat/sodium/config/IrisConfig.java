@@ -33,7 +33,7 @@ public class IrisConfig implements ConfigEntryPoint {
 		builder.registerOwnModOptions().setName("Iris").setIcon(MONO).setColorTheme(builder.createColorTheme().setBaseThemeRGB(0xFFf556e2))
 			.setVersion(Iris.getVersionSimple())
 			.addPage(builder.createExternalPage().setName(Component.translatable("options.iris.shaderPackSelection.title")).setScreenConsumer(i -> Minecraft.getInstance().setScreen(new ShaderPackScreen(i))))
-			.addPage(builder.createOptionPage().setName(Component.literal("Settings")).addOptionGroup(builder.createOptionGroup().addOption(builder.createExternalButtonOption(ResourceLocation.fromNamespaceAndPath("iris", "settings")).setTooltip(Component.literal("Packs")).setName(Component.translatable("options.iris.shaderPackList"))
+			.addPage(builder.createOptionPage().setName(Component.translatable("options.iris.settings")).addOptionGroup(builder.createOptionGroup().addOption(builder.createExternalButtonOption(ResourceLocation.fromNamespaceAndPath("iris", "settings")).setTooltip(Component.translatable("options.iris.packs")).setName(Component.translatable("options.iris.shaderPackList"))
 				.setScreenConsumer(i -> Minecraft.getInstance().setScreen(new ShaderPackScreen(i)))))
 				.addOptionGroup(builder.createOptionGroup().addOption(builder.createEnumOption(ResourceLocation.fromNamespaceAndPath("iris", "color_space"), ColorSpace.class)
 					.setBinding(i -> {
@@ -61,7 +61,7 @@ public class IrisConfig implements ConfigEntryPoint {
 								return Component.translatable("options.iris.shadowDistance.sodium_tooltip");
 							}
 						})
-						.setValueFormatter(ControlValueFormatterImpls.quantityOrDisabled(i -> Component.translatable("options.chunks", i), Component.literal("None")))
+						.setValueFormatter(ControlValueFormatterImpls.quantityOrDisabled(i -> Component.translatable("options.chunks", i), Component.translatable("options.iris.none")))
 						.setEnabledProvider(i -> IrisVideoSettings.isShadowDistanceSliderEnabled(), ConfigState.UPDATE_ON_REBUILD)
 						.setStorageHandler(() -> {
 							try {
